@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: space-between;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #f5f5f5;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 1;
+            margin-left: 10px;
+        }
+
+        .search-bar input {
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .menu-buttons {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .menu-buttons button {
+            background-color: transparent;
+            border: none;
+            font-size: 18px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        /* Main Content Section - Shop Locations */
+        main {
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .search-container input {
+            padding: 10px;
+            width: 50%;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .shop-btn {
+            padding: 10px 20px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .green {
+            background-color: #4CAF50;
+        }
+
+        .red {
+            background-color: #f44336;
+        }
+
+        .blue {
+            background-color: #2196F3;
+        }
+
+        .orange {
+            background-color: #ff9800;
+        }
+
+        .purple {
+            background-color: #9c27b0;
+        }
+
+        .yellow {
+            background-color: #ffeb3b;
+            color: black;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-nav button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .footer-nav button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <img src="logo.png" alt="Logo" class="logo">
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+        </div>
+        
+        <div class="menu-buttons">
+            <a href="http://127.0.0.1:5500/pg8.html">
+                <button id="categories-button">📂 Categories</button>
+            </a>
+            <button id="profile-button">👤 Profile</button>
+        </div>
+    </header>
+
+    <!-- Main Content Section (Shop Locations) -->
+    <main>
+        <h1>Shop Locations</h1>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" id="searchInput" onkeyup="filterShops()" placeholder="Search for shops by ID, name, location or type...">
+        </div>
+
+        <!-- Shop Table -->
+        <table id="shopTable">
+            <thead>
+                <tr>
+                    <th>Shop ID</th>
+                    <th>Shop Name</th>
+                    <th>Location</th>
+                    <th>Shop Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>001</td>
+                    <td>Green Grocer</td>
+                    <td>Location_1</td>
+                    <td>Groceries</td>
+                    <td><button class="shop-btn green" onclick="window.location.href='http://127.0.0.1:5500/pg16.html'">Select</button></td>
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>Healthy Foods</td>
+                    <td>Location_2</td>
+                    <td>Groceries</td>
+                    <td><button class="shop-btn red" onclick="window.location.href='http://127.0.0.1:5500/shop2.html'">Select</button></td>
+                </tr>
+                <tr>
+                    <td>003</td>
+                    <td>Fresh Mart</td>
+                    <td>Location_3</td>
+                    <td>Groceries</td>
+                    <td><button class="shop-btn blue" onclick="window.location.href='http://127.0.0.1:5500/shop3.html'">Select</button></td>
+                </tr>
+                <tr>
+                    <td>004</td>
+                    <td>Organic Basket</td>
+                    <td>Location_4</td>
+                    <td>Groceries</td>
+                    <td><button class="shop-btn orange" onclick="window.location.href='http://127.0.0.1:5500/shop4.html'">Select</button></td>
+                </tr>
+                <tr>
+                    <td>005</td>
+                    <td>Eco Store</td>
+                    <td>Location_5</td>
+                    <td>Groceries</td>
+                    <td><button class="shop-btn purple" onclick="window.location.href='http://127.0.0.1:5500/shop5.html'">Select</button></td>
+                </tr>
+                <tr>
+                    <td>006</td>
+                    <td>Market Fresh</td>
+                    <td>Location_6</td>
+                    <td>Groceries</td>
+                    <td><button class="shop-btn yellow" onclick="window.location.href='http://127.0.0.1:5500/shop6.html'">Select</button></td>
+                </tr>
+                <tr>
+                    <td>007</td>
+                    <td>Health Plus</td>
+                    <td>Location_7</td>
+                    <td>Medical</td>
+                    <td><button class="shop-btn red" onclick="window.location.href='http://127.0.0.1:5500/shop7.html'">Select</button></td>
+                </tr>
+                <tr>
+                    <td>008</td>
+                    <td>Medic World</td>
+                    <td>Location_8</td>
+                    <td>Medical</td>
+                    <td><button class="shop-btn green" onclick="window.location.href='http://127.0.0.1:5500/shop8.html'">Select</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+            <button onclick="window.location.href='#'">Home</button>
+            <button onclick="window.location.href='#'">History</button>
+        </div>
+    </main>
+
+    <script>
+        function filterShops() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('shopTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                const tdId = tr[i].getElementsByTagName('td')[0];
+                const tdName = tr[i].get

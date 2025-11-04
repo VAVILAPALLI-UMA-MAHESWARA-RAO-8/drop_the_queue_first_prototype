@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Fruit Product Page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: space-between;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #f5f5f5;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            margin-left: 10px;
+        }
+
+        .search-bar input {
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .menu-buttons {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .menu-buttons button {
+            background-color: transparent;
+            border: none;
+            font-size: 18px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .product-info {
+            flex-grow: 1;
+            margin-left: 20px;
+        }
+
+        .product-info h2 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .product-info p {
+            margin: 0;
+            color: #666;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .add-to-cart {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .view-cart {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #f5f5f5;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <img src="logo.png" alt="Logo" class="logo">
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+        </div>
+        
+        <div class="menu-buttons">
+            <a href ="http://127.0.0.1:5500/pg8.html">
+            <button id="categories-button">📂 Categories</button>
+            </a>
+            <button id="profile-button">👤 Profile</button>
+        </div>
+    </header>
+
+    <!-- Main Content Section (Fruits) -->
+    <main>
+        <div class="header">
+            <h1>Fruit Product List</h1>
+            <p>Browse and add fruits to your cart</p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="search" placeholder="Search product name..." onkeyup="filterProducts()">
+        </div>
+
+        <div class="product">
+            <img src="apples.jpeg" alt="Apple">
+            <div class="product-info">
+                <h2>Apple</h2>
+                <p>Fresh and juicy apples.</p>
+                <div class="product-price">$3.00/kg</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Apple', 3)">Add to Cart</button>
+        </div>
+    
+        <div class="product">
+            <img src="orange.jpeg" alt="Orange">
+            <div class="product-info">
+                <h2>Orange</h2>
+                <p>Sweet and tangy oranges.</p>
+                <div class="product-price">$2.50/kg</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Orange', 2.5)">Add to Cart</button>
+        </div>
+    
+        <div class="product">
+            <img src="watermelon.jpeg" alt="Banana">
+            <div class="product-info">
+                <h2>WATERMELON</h2>
+                <p>Rich in potassium and vitamins.</p>
+                <div class="product-price">$1.50/kg</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Banana', 1.5)">Add to Cart</button>
+        </div>
+    
+        <div class="product">
+            <img src="grapes.jpeg" alt="Grapes">
+            <div class="product-info">
+                <h2>Grapes</h2>
+                <p>Seedless and juicy grapes.</p>
+                <div class="product-price">$4.00/kg</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Grapes', 4)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="straw berries.jpeg" alt="Grapes">
+            <div class="product-info">
+                <h2>STRAW BERRIES</h2>
+                <p>Seedless and juicy grapes.</p>
+                <div class="product-price">$4.00/kg</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Grapes', 4)">Add to Cart</button>
+        </div>
+    
+        <!-- View Cart Button -->
+         <a href = "http://127.0.0.1:5500/pg17.html">
+        <button class="view-cart" onclick="viewCart()">View Cart</button></a>
+    
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <!-- Buttons removed from here -->
+    </footer>
+
+    <!-- Optional JavaScript if needed for button actions -->
+    <script>
+       let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function addToCart(productName, price) {
+    const existingItem = cart.find(item => item.name === productName);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ name: productName, price: price, quantity: 1 });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(productName + ' has been added to your cart!');
+}
+
+function viewCart() {
+    // Navigate to the cart page
+    window.location.href = 'cart.html';
+}
+    </script>
+</body>
+</html>

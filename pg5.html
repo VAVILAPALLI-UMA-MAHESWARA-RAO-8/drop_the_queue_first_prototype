@@ -1,0 +1,286 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: space-between;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #f5f5f5;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 1;
+            margin-left: 10px;
+        }
+
+        .search-bar input {
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .menu-buttons {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .menu-buttons button {
+            background-color: transparent;
+            border: none;
+            font-size: 18px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        /* Main Content - Horizontal Product List with Line by Line Display */
+        main {
+            flex-grow: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            padding: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            width: 400px;
+            min-width: 400px;
+            align-self: center;
+        }
+
+        .product-card img {
+            width: 150px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-details {
+            margin-left: 15px;
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+        }
+
+        .product-details p {
+            margin: 6px 0;
+        }
+
+        .update-button {
+            margin-top: 8px;
+            padding: 6px 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Add Products Button */
+        #add-products-button {
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #f5f5f5;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        footer button {
+            background-color: transparent;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            padding: 10px;
+        }
+
+        #home-button {
+            text-align: left;
+        }
+
+        #orders-button {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <img src="logo.png" alt="Logo" class="logo">
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+        </div>
+        
+        <div class="menu-buttons">
+            <a href ="http://127.0.0.1:5500/pg8.html">
+            <button id="categories-button">📂 Categories</button>
+            </a>
+            <a href = "http://127.0.0.1:5500/pg9.html">
+            <button id="profile-button">👤 Profile</button></a>
+        </div>
+    </header>
+
+    <!-- Main Content Section (Line by Line Products with Image and Description in Horizontal Layout) -->
+    <main>
+        <div class="product-card">
+            <img src="watermelon.jpeg" alt="Product 1">
+            <div class="product-details">
+                <h3>WATER MELON</h3>
+                <p>MRP: $12.00</p>
+                <p>Quantity: 500g</p>
+                <p>This is a fresh and high-quality product, sourced from organic farms.</p>
+                <a href = "http://127.0.0.1:5500/pg10.html">
+                <button class="update-button">Update</button></div></a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="apples.jpeg" alt="Product 2">
+            <div class="product-details">
+                <h3>APPLE</h3>
+                <p>MRP: $18.00</p>
+                <p>Quantity: 1kg</p>
+                <p>A premium product known for its superior taste and freshness.</p>
+                <a href = "http://127.0.0.1:5500/pg10.html">
+                <button class="update-button">Update</button></a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="blue berries.jpeg" alt="Product 3">
+            <div class="product-details">
+                <h3>BLUE BERRIES</h3>
+                <p>MRP: $25.00</p>
+                <p>Quantity: 750ml</p>
+                <p>This product is ideal for everyday use with a rich and bold flavor.</p>
+                <a href = ""C:\Users\Uma Maheswara Rao\Desktop\dtq.html\watermelon.jpeg"">
+                <button class="update-button">Update</button></a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="onions.jpeg" alt="Product 4">
+            <div class="product-details">
+                <h3>ONIONS</h3>
+                <p>MRP: $10.00</p>
+                <p>Quantity: 200g</p>
+                <p>A compact product perfect for small households, packed with nutrients.</p>
+                <a href = "http://127.0.0.1:5500/pg10.html">
+                <button class="update-button">Update</button></a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="orange.jpeg" alt="Product 5">
+            <div class="product-details">
+                <h3>ORANGE</h3>
+                <p>MRP: $30.00</p>
+                <p>Quantity: 1.5kg</p>
+                <p>This high-quality product is loved for its long shelf life and superior quality.</p>
+                <a href = "http://127.0.0.1:5500/pg10.html">
+                <button class="update-button">Update</button></a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="straw berries.jpeg" alt="Product 6">
+            <div class="product-details">
+                <h3>STRAW BERRIES</h3>
+                <p>MRP: $8.00</p>
+                <p>Quantity: 250g</p>
+                <p>A lightweight product, ideal for daily use, offering great value for money.</p>
+                <button class="update-button">Update</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Products Button -->
+    <a href="http://127.0.0.1:5500/pg6.html">
+    <div id="add-products-button">
+        Add More Products
+    </div>
+    </a>
+    <!-- Footer Section -->
+    <footer>
+        <a href="http://127.0.0.1:5500/pg5.html">
+        <button id="home-button">🏠 Home</button></a>
+        <a href="http://127.0.0.1:5500/pg7.html">
+        <button id="orders-button">📃 Orders</button>
+        </a>
+    </footer>
+
+    <!-- Optional JavaScript if needed for button actions -->
+    <script>
+        document.getElementById('categories-button').addEventListener('click', function() {
+            alert('Categories button clicked');
+        });
+
+        document.getElementById('profile-button').addEventListener('click', function() {
+            alert('Profile button clicked');
+        });
+
+        document.getElementById('home-button').addEventListener('click', function() {
+            alert('Home button clicked');
+        });
+
+        document.getElementById('orders-button').addEventListener('click', function() {
+            alert('Orders button clicked');
+        });
+
+        document.getElementById('add-products-button').addEventListener('click', function() {
+            alert('Add more products button clicked');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        button:active {
+            background-color: #3e8e41;
+        }
+
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            // Get form inputs
+            var ownerName = document.getElementById("ownerName").value;
+            var shopName = document.getElementById("shopName").value;
+            var location = document.getElementById("location").value;
+            var timings = document.getElementById("timings").value;
+            var establishedYear = document.getElementById("establishedYear").value;
+            var email = document.getElementById("ownerGmail").value;
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+
+            // Clear any previous error messages
+            var errorDiv = document.getElementById("error-message");
+            errorDiv.innerHTML = "";
+
+            // Validate each field
+            if (ownerName === "") {
+                errorDiv.innerHTML += "Owner name is required.<br>";
+            }
+
+            if (shopName === "") {
+                errorDiv.innerHTML += "Shop name is required.<br>";
+            }
+
+            if (location === "") {
+                errorDiv.innerHTML += "Location of shop is required.<br>";
+            }
+
+            if (timings === "") {
+                errorDiv.innerHTML += "Shop timings are required.<br>";
+            }
+
+            if (establishedYear === "") {
+                errorDiv.innerHTML += "Established year is required.<br>";
+            }
+
+            // Gmail validation: must end with .com
+            if (email === "") {
+                errorDiv.innerHTML += "Gmail is required.<br>";
+            } else if (!email.endsWith(".com")) {
+                errorDiv.innerHTML += "Gmail must end with .com.<br>";
+            }
+
+            // Password length validation: must be at least 8 characters
+            if (password === "") {
+                errorDiv.innerHTML += "Password is required.<br>";
+            } else if (password.length < 8) {
+                errorDiv.innerHTML += "Password must be at least 8 characters long.<br>";
+            }
+
+            // Confirm password validation: must match the password
+            if (confirmPassword === "") {
+                errorDiv.innerHTML += "Confirm password is required.<br>";
+            } else if (password !== confirmPassword) {
+                errorDiv.innerHTML += "Password and Confirm Password must match.<br>";
+            }
+
+            // Check if there are any errors
+            if (errorDiv.innerHTML === "") {
+                alert("Form submitted successfully!");
+                return true;
+            } else {
+                return false;
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sign In</h1>
+        <!-- Owner Name -->
+        <input type="text" placeholder="Owner Name" id="ownerName" required>
+        <!-- Shop Name -->
+        <input type="text" placeholder="Shop Name" id="shopName" required>
+        <!-- Shop Location -->
+        <input type="text" placeholder="Location of Shop" id="location" required>
+        <!-- Shop Timings -->
+        <input type="text" placeholder="Shop Timings" id="timings" required>
+        <!-- Shop Established Year -->
+        <input type="text" placeholder="Established Year" id="establishedYear" required>
+        <!-- Owner Gmail -->
+        <input type="email" placeholder="Owner Gmail" id="ownerGmail" required>
+        <!-- Password -->
+        <input type="password" placeholder="Password" id="password" required>
+        <!-- Confirm Password -->
+        <input type="password" placeholder="Confirm Password" id="confirmPassword" required>
+        <!-- Submit Button -->
+         <a href="http://127.0.0.1:5500/pg4.html">
+            <button onclick="return validateForm()">Submit</button>
+         </a>
+        <!-- Error Messages -->
+        <div id="error-message" class="error-message"></div>
+    </div>
+
+</body>
+</html>

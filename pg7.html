@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Orders</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            justify-content: space-between;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #f5f5f5;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .menu-buttons {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .menu-buttons button {
+            background-color: transparent;
+            border: none;
+            font-size: 18px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        /* Main Content - Vertical Customer Blocks */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column; /* Align items vertically */
+            align-items: stretch; /* Align items to fill width */
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .customer-block {
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px; /* Space between blocks */
+            text-align: center;
+            width: 100%; /* Full width */
+        }
+
+        .customer-block h4 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .customer-block .order-list {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #f5f5f5;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        footer button {
+            background-color: transparent;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            padding: 10px;
+        }
+
+        #home-button {
+            text-align: left;
+        }
+
+        #orders-button {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <img src="logo.png" alt="Logo" class="logo">
+        
+        <div class="menu-buttons">
+            <a href ="http://127.0.0.1:5500/pg8.html">
+            <button id="categories-button">📂 Categories</button>
+            </a>
+            <a href = "http://127.0.0.1:5500/pg9.html">
+            <button id="profile-button">👤 Profile</button></a>
+        </div>
+    </header>
+
+    <!-- Main Content Section (Customer Blocks in Vertical Line) -->
+    <main>
+        <div class="customer-block">
+            <h4>Customer 1</h4>
+            <div class="order-list">
+                <p>Order 1: Product A</p>
+                <p>Order 2: Product B</p>
+            </div>
+        </div>
+
+        <div class="customer-block">
+            <h4>Customer 2</h4>
+            <div class="order-list">
+                <p>Order 1: Product C</p>
+                <p>Order 2: Product D</p>
+            </div>
+        </div>
+
+        <div class="customer-block">
+            <h4>Customer 3</h4>
+            <div class="order-list">
+                <p>Order 1: Product E</p>
+                <p>Order 2: Product F</p>
+            </div>
+        </div>
+
+        <div class="customer-block">
+            <h4>Customer 4</h4>
+            <div class="order-list">
+                <p>Order 1: Product G</p>
+                <p>Order 2: Product H</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <a href="http://127.0.0.1:5500/pg5.html">
+        <button id="home-button">🏠 Home</button></a>
+        <a href="http://127.0.0.1:5500/pg7.html">
+        <button id="orders-button">📃 Orders</button>
+        </a>
+    </footer>
+
+    <!-- Optional JavaScript for button actions -->
+    <script>
+        document.getElementById('categories-button').addEventListener('click', function() {
+            alert('Categories button clicked');
+        });
+
+        document.getElementById('profile-button').addEventListener('click', function() {
+            alert('Profile button clicked');
+        });
+
+        document.getElementById('home-button').addEventListener('click', function() {
+            alert('Home button clicked');
+        });
+
+        document.getElementById('orders-button').addEventListener('click', function() {
+            alert('Orders button clicked');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        h1 { font-size: 24px; margin-bottom: 20px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; background-color: #fff; padding: 20px; margin-bottom: 10px; border-radius: 5px; }
+        .cart-item h2 { margin: 0; font-size: 18px; }
+        .cart-item p { margin: 5px 0; }
+        .update-quantity, .remove-item, .back-to-products, .clear-cart { padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; color: #fff; }
+        .update-quantity { background-color: #007bff; }
+        .remove-item { background-color: #dc3545; }
+        .clear-cart { background-color: #dc3545; margin-top: 20px; }
+        .back-to-products { background-color: #007bff; margin-top: 20px; display: block; text-align: center; }
+        .total-price { font-size: 18px; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Your Cart</h1>
+
+    <!-- Cart Items Section -->
+    <div id="cartItems"></div>
+    <div class="total-price" id="totalPrice">Total: $0.00</div>
+    <button class="clear-cart" onclick="clearCart()">Clear Cart</button>
+    <a href = "http://127.0.0.1:5500/pg21.html">
+    <button class="back-to-products" onclick="goBack()">Buy</button></a>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = ''; // Clear previous cart items
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                cartItem.innerHTML = `
+                    <div>
+                        <h2>${item.name}</h2>
+                        <p>Price: $${item.price.toFixed(2)} | Quantity: ${item.quantity}</p>
+                    </div>
+                    <div>
+                        <button class="update-quantity" onclick="changeQuantity(${index}, 1)">+</button>
+                        <button class="update-quantity" onclick="changeQuantity(${index}, -1)">-</button>
+                        <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+                total += item.price * item.quantity;
+            });
+            document.getElementById('totalPrice').innerText = 'Total: $' + total.toFixed(2);
+        }
+
+        function changeQuantity(index, delta) {
+            if (cart[index].quantity + delta > 0) {
+                cart[index].quantity += delta;
+            } else {
+                removeFromCart(index);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            localStorage.removeItem('cart');
+            updateCart();
+            alert('Your cart has been cleared.');
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Load the cart when the page loads
+        window.onload = updateCart;
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Options Page</title>
+    <style>
+        /* General styles */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        /* Header Section */
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: #f5f5f5;
+            box-shadow: 0 2px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        header .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        header .menu-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        header .menu-buttons button {
+            font-size: 14px;
+            margin-left: 5px;
+            cursor: pointer;
+            background-color: transparent;
+            border: none;
+        }
+
+        header .menu-buttons a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        /* Main Content Section */
+        .container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        button:active {
+            background-color: #3e8e41;
+        }
+
+        /* Added height gap between buttons */
+        .container button {
+            margin-bottom: 400px; /* Adds gap between "Owner" and "Customer" buttons */
+        }
+
+
+        /* Footer Section */
+        footer {
+            padding: 25px 0;
+            background-color: #333;
+            color: white;
+            position: relative;
+            width: 100%;
+            text-align: center;
+        }
+
+        .footer-text {
+            position: absolute;
+            animation: scrollLeftToRight 10s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes scrollLeftToRight {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Position the About and Contact Us buttons in the right corner */
+        header .menu-buttons {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">DTQ</div>
+        <div class="menu-buttons">
+            <button onclick="showAbout()">📚 </button>
+            <button onclick="showContact()">📞 </button>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <div class="container">
+        <!-- Adding an image -->
+        <h1>Select an Option</h1>
+        <a href = "http://127.0.0.1:5500/pg2.html">
+        <button onclick="selectOption('Owner')">Owner</button></a>
+        <a href = "http://127.0.0.1:5500/pg11.html">
+        <button onclick="selectOption('Customer')">Customer</button></a>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-text">Welcome to DTQ - Your one-stop online platform!</div>
+    </footer>
+
+    <!-- Optional JavaScript -->
+    <script>
+        function showAbout() {
+            alert("Welcome to DTQ! We are an e-commerce platform offering a wide range of products at competitive prices. Shop with us and experience a seamless shopping experience.");
+        }
+
+        function showContact() {
+            alert("For any queries reach us at: dtq@gmail.com");
+        }
+
+        function selectOption(option) {
+            if(option === 'Owner') {
+                alert('Owner selected');
+            } else if(option === 'Customer') {
+                alert('Customer selected');
+            }
+        }
+    </script>
+
+</body>
+</html>

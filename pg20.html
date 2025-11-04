@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            background-color: white;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .price-details {
+            margin: 20px 0;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+
+        .row.total {
+            font-weight: bold;
+        }
+
+        .free {
+            color: green;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 0.5px solid #e0e0e0;
+        }
+
+        .savings {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .continue-btn {
+            background-color: #f1c40f;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .continue-btn:hover {
+            background-color: #e1b20d;
+        }
+
+        .secure-message {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .secure-message p {
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Price Details</h2>
+        <div class="price-details">
+            <div class="row">
+                <span>Price (1 item)</span>
+                <span>₹249</span>
+            </div>
+            <div class="row">
+                <span>Discount</span>
+                <span>- ₹19</span>
+            </div>
+            <div class="row">
+                <span>Platform Fee</span>
+                <span>₹3</span>
+            </div>
+            <div class="row">
+                
+            </div>
+            <hr>
+            <div class="row total">
+                <span>Total Amount</span>
+                <span>₹233</span>
+            </div>
+            <p class="savings">You will save ₹16 on this order</p>
+            <button class="continue-btn">Continue</button>
+        </div>
+        <div class="secure-message">
+            <p>Safe and secure payments. Easy returns. 100% Authentic products.</p>
+        </div>
+    </div>
+</body>
+</html>

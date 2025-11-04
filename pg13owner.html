@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forgot Password</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        .container {
+            margin: 100px auto;
+            width: 350px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .container h2 {
+            text-align: center;
+            color: #4285F4;
+        }
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px 20px;
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #messageDisplay {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 16px;
+            color: #4285F4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Forgot Password</h2>
+    <a href = "http://127.0.0.1:5500/otpowner.html">
+    <form id="forgotPasswordForm" action="your-backend-endpoint" method="POST" onsubmit="return validateForm()">
+        <input type="email" id="gmail" name="email" placeholder="Enter your Login Gmail" required>
+        <button type="submit">GENERATE OTP</button></a>
+
+    </form>
+    <div id="messageDisplay"></div>
+</div>
+
+<script>
+    function validateForm() {
+        var email = document.getElementById('gmail').value;
+
+        if (!email) {
+            alert("Please enter your Gmail address.");
+            return false; // Prevent form submission
+        }
+        
+        // You can send the form data to the backend or simulate a message display here.
+        // For this example, I'll just simulate a success message.
+        document.getElementById('messageDisplay').innerText = "A password reset link will be sent to " + email;
+
+        // Optionally, prevent form submission to simulate a response.
+        // return false;  // Uncomment if you do not want the form to be actually submitted.
+    }
+</script>
+
+</body>
+</html>

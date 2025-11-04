@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            color: #4CAF50; /* Green Color */
+        }
+
+        p {
+            color: #555;
+            margin: 15px 0;
+        }
+
+        button {
+            background-color: #673AB7; /* Dark Purple Color */
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #5E35B1; /* Lighter Purple Color */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Payment Successful!</h1>
+        <p>Thank you for your payment.</p>
+        <p>Your transaction has been completed successfully.</p>
+        <a href = "http://127.0.0.1:5500/pg16.html">
+        <button onclick="window.location.href='index.html'">Go to Home</button></a>
+    </div>
+</body>
+</html>

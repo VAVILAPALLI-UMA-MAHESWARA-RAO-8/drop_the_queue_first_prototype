@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Input Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f2f2f2;
+        }
+
+        .otp-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .otp-heading {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .otp-inputs input {
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .otp-inputs input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .submit-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="otp-container">
+        <div class="otp-heading">Enter OTP</div>
+        <div class="otp-inputs">
+            <input type="text" maxlength="1" id="otp1" oninput="moveNext(1)">
+            <input type="text" maxlength="1" id="otp2" oninput="moveNext(2)">
+            <input type="text" maxlength="1" id="otp3" oninput="moveNext(3)">
+            <input type="text" maxlength="1" id="otp4" oninput="moveNext(4)">
+            <input type="text" maxlength="1" id="otp5" oninput="moveNext(5)">
+            <input type="text" maxlength="1" id="otp6" oninput="moveNext(6)">
+        </div>
+        <a href = "http://127.0.0.1:5500/pg5.html">
+        <button class="submit-btn" onclick="submitOTP()">Submit</button></a>
+    </div>
+
+    <script>
+        function moveNext(current) {
+            const otpField = document.getElementById('otp' + current);
+            if (otpField.value.length === 1 && current < 6) {
+                document.getElementById('otp' + (current + 1)).focus();
+            }
+        }
+
+        function submitOTP() {
+            let otp = '';
+            for (let i = 1; i <= 6; i++) {
+                otp += document.getElementById('otp' + i).value;
+            }
+
+            if (otp.length === 6) {
+                alert('OTP Submitted: ' + otp);
+            } else {
+                alert('Please fill all 6 blocks.');
+            }
+        }
+    </script>
+
+</body>
+</html>
